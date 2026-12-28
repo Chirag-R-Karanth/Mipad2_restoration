@@ -18,3 +18,14 @@ Rebuilt and verified using the commands above. SHA-256
 459fb86015ea5309dc2939994086441b835e221e7c67c31c027a122985475970.
 Physical tests still blocked. Windows lists the previous Mi Pad 2 ADB
 interface as disconnected. No device changes.
+
+## Build 2 - 28 December 2026 IST
+Keep Satyavan awake and return to a dim clock on idle. Default idle delay 120 seconds. Tap to return. Window brightness uses 20% Zen, 65% Cameras/Home and 8% idle. Other apps retain system policy. Long press Zen to configure.
+
+Codex, Windows, reference 7a4d26a. Combined app/build.ps1 and
+tests/check_apk.py passed with API 22, DEX 035 and v1/v2/v3 signatures.
+SHA-256 7acead1c315507df02c7a6293364c0960c64d25faf5058cf747f5bb0a7bece44.
+python -m unittest discover -s tests passed nine host checks in 0.007 s.
+USB inventory confirmed latte API 22. Build 1 opened in 755 ms on the
+tablet. Build 2 U01/R01 device validation and rollback NOT RUN at build time.
+No firmware or global settings changes. See PR head for source revision.

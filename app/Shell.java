@@ -1,6 +1,8 @@
 package org.satyavan.launcher;
 
 import android.app.*;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
 import android.content.*;
 import android.media.AudioManager;
 import android.os.Bundle;
@@ -11,17 +13,117 @@ import android.widget.*;
 public final class Shell extends Activity {
     final String[] names = {"Zen", "Today", "Cameras", "Home", "Music"};
     final Zen zen = new Zen();
-    LinearLayout root;
+    LinearLayout root, dots;
     SharedPreferences prefs;
     int page;
     float x, y;
+    boolean sleeping, waking;
+    int previous;
+    final Runnable idle = () -> {
+        if (!hasWindowFocus() || sleeping) return;
+        previous = page;
+        sleeping = true;
+        if (page != 0) show(0);
+        brightness(.08f);
+        dots.animate().cancel();
+        dots.setAlpha(0);
+    };
+
+    void armIdle() {
+        root.removeCallbacks(idle);
+        if (!sleeping && hasWindowFocus()) {
+            root.postDelayed(idle, prefs.getInt("timeout", 120) * 1000L);
+        }
+    }
+
+    public void onWindowFocusChanged(boolean focus) {
+        super.onWindowFocusChanged(focus);
+        if (root == null) return;
+        if (focus) armIdle();
+        else root.removeCallbacks(idle);
+    }
+
+    void timeout() {
+        int[] seconds = {15, 60, 120, 300, 600};
+        new AlertDialog.Builder(this).setTitle("Return to dim clock after")
+            .setItems(new String[]{"15 seconds", "1 minute", "2 minutes", "5 minutes", "10 minutes"},
+                (dialog, i) -> {
+                    prefs.edit().putInt("timeout", seconds[i]).apply();
+                    armIdle();
+                }).show();
+    }
+
+    final Runnable hide = () -> {
+        if (page == 0 && !dots.hasFocus() &&
+                !((android.view.accessibility.AccessibilityManager)getSystemService(ACCESSIBILITY_SERVICE))
+                    .isTouchExplorationEnabled()) {
+            dots.animate().alpha(0).setDuration(240);
+        }
+    };
+
+    void reveal() {
+        root.removeCallbacks(hide);
+        dots.animate().cancel();
+        dots.setAlpha(1);
+        if (page == 0) root.postDelayed(hide, 3500);
+    }
+
+    void brightness(float value) {
+        WindowManager.LayoutParams attrs = getWindow().getAttributes();
+        attrs.screenBrightness = value;
+        getWindow().setAttributes(attrs);
+    }
+
+    void preset(String key, String title, int initial) {
+        int[] values = {-1, 10, 20, 35, 50, 65, 80};
+        int selected = 0;
+        for (int i = 0; i < values.length; i++) {
+            if (values[i] == prefs.getInt(key, initial)) selected = i;
+        }
+        new AlertDialog.Builder(this).setTitle(title)
+            .setSingleChoiceItems(new String[]{"System", "10%", "20%", "35%", "50%", "65%", "80%"},
+                selected, (dialog, i) -> {
+                    prefs.edit().putInt(key, values[i]).apply();
+                    dialog.dismiss();
+                    show(page);
+                }).show();
+    }
+
+    void panel(View v, int fill) {
+        GradientDrawable bg = new GradientDrawable();
+        bg.setColor(fill);
+        bg.setCornerRadius(dp(6));
+        bg.setStroke(dp(1), 0xff303030);
+        v.setBackground(bg);
+    }
+
+    TextView caption(String text) {
+        TextView v = label(text, 15);
+        v.setTypeface(Typeface.MONOSPACE);
+        v.setLetterSpacing(.06f);
+        v.setTextColor(0xffaaaaaa);
+        return v;
+    }
+
+    void heading(LinearLayout body, String title, String status) {
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        TextView h = label(title, 36);
+        h.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
+        h.setTypeface(Typeface.DEFAULT_BOLD);
+        h.setLetterSpacing(-.035f);
+        row.addView(h, new LinearLayout.LayoutParams(0, -2, 1));
+        row.addView(caption(status));
+        body.addView(row, -1, dp(92));
+    }
 
     public void onCreate(Bundle saved) {
         super.onCreate(saved);
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         setVolumeControlStream(AudioManager.STREAM_MUSIC);
         prefs = getSharedPreferences("local", MODE_PRIVATE);
         root = column();
-        root.setBackgroundColor(0xff0c0c0c);
+        root.setBackgroundColor(0xff0b0b0b);
         setContentView(root);
     }
 
@@ -45,7 +147,7 @@ public final class Shell extends Activity {
         TextView v = new TextView(this);
         v.setText(text);
         v.setTextSize(size);
-        v.setTextColor(0xffd8d5ce);
+        v.setTextColor(0xffe8e8e8);
         v.setGravity(Gravity.CENTER);
         v.setPadding(dp(6), dp(6), dp(6), dp(6));
         return v;
@@ -56,7 +158,9 @@ public final class Shell extends Activity {
         v.setMinHeight(dp(48));
         v.setMinWidth(dp(48));
         v.setFocusable(true);
-        v.setBackgroundResource(android.R.drawable.list_selector_background);
+        panel(v, 0xff181818);
+        v.setPadding(dp(18), dp(8), dp(18), dp(8));
+        v.setOnFocusChangeListener((view, focused) -> view.setAlpha(focused ? .7f : 1));
         v.setOnClickListener(click);
         return v;
     }
@@ -74,10 +178,9 @@ public final class Shell extends Activity {
             Settings.ACTION_DISPLAY_SETTINGS, Settings.ACTION_SOUND_SETTINGS,
             Settings.ACTION_HOME_SETTINGS, Settings.ACTION_SETTINGS
         };
-        String night = prefs.getBoolean("night", false) ? "Use day colours" : "Use night colours";
         new AlertDialog.Builder(this).setTitle("Satyavan")
             .setItems(new String[]{"Bluetooth", "Wi-Fi", "Display and sleep", "Sound",
-                    "Choose Home", "Android settings", night, "Exit Satyavan"}, (dialog, i) -> {
+                    "Choose Home", "Android settings", "Zen brightness", "Camera and Home brightness", "Idle clock timer", "Exit Satyavan"}, (dialog, i) -> {
                 if (i < actions.length) {
                     Intent intent = new Intent(actions[i]);
                     if (intent.resolveActivity(getPackageManager()) == null) {
@@ -85,9 +188,11 @@ public final class Shell extends Activity {
                     }
                     open(intent);
                 } else if (i == actions.length) {
-                    prefs.edit().putBoolean("night", !prefs.getBoolean("night", false)).apply();
-                    show(0);
-                } else finish();
+                    preset("zen", "Zen brightness", 20);
+                } else if (i == actions.length + 1) {
+                    preset("bright", "Camera and Home brightness", 65);
+                } else if (i == actions.length + 2) timeout();
+                else finish();
             }).show();
     }
 
@@ -96,7 +201,10 @@ public final class Shell extends Activity {
         root.removeAllViews();
         page = (index + names.length) % names.length;
         LinearLayout body = column();
-        body.setPadding(dp(28), dp(12), dp(28), 0);
+        if (page != 0) body.setPadding(dp(42), dp(18), dp(42), dp(16));
+        int level = page == 0 ? prefs.getInt("zen", 20)
+                : page == 2 || page == 3 ? prefs.getInt("bright", 65) : -1;
+        brightness(level < 0 ? -1 : level / 100f);
         share(root, body);
         switch (page) {
             case 0: zen.start(this, body); break;
@@ -105,22 +213,41 @@ public final class Shell extends Activity {
             case 3: Home.render(this, body); break;
             case 4: Music.render(this, body); break;
         }
-        LinearLayout dots = new LinearLayout(this);
+        dots = new LinearLayout(this);
         dots.setGravity(Gravity.CENTER);
         for (int i = 0; i < names.length; i++) {
             final int target = i;
-            TextView dot = action(i == page ? "\u2501" : "\u2022", v -> show(target));
+            TextView dot = label("\u2022", 20);
+            dot.setTextColor(i == page ? 0xffffffff : 0xff575757);
+            dot.setFocusable(true);
+            dot.setOnFocusChangeListener((v, focus) -> reveal());
+            dot.setOnClickListener(v -> show(target));
             dot.setContentDescription(names[i]);
             dot.setSelected(i == page);
-            dot.setAlpha(i == page ? 1 : .5f);
             dots.addView(dot, dp(48), dp(48));
         }
         root.addView(dots, -1, dp(48));
-        dots.animate().alpha(.48f).setStartDelay(3500).setDuration(500);
+        reveal();
     }
 
     public boolean dispatchTouchEvent(MotionEvent e) {
+        if (e.getActionMasked() == MotionEvent.ACTION_DOWN && sleeping) {
+            sleeping = false;
+            waking = true;
+            show(previous);
+            armIdle();
+            return true;
+        }
+        if (waking) {
+            if (e.getActionMasked() == MotionEvent.ACTION_UP || e.getActionMasked() == MotionEvent.ACTION_CANCEL)
+                waking = false;
+            return true;
+        }
+        if (e.getActionMasked() == MotionEvent.ACTION_DOWN) root.removeCallbacks(idle);
+        if (e.getActionMasked() == MotionEvent.ACTION_UP || e.getActionMasked() == MotionEvent.ACTION_CANCEL)
+            armIdle();
         if (e.getAction() == MotionEvent.ACTION_DOWN) {
+            reveal();
             x = e.getX();
             y = e.getY();
         } else if (e.getAction() == MotionEvent.ACTION_UP) {
@@ -136,7 +263,14 @@ public final class Shell extends Activity {
     }
 
     protected void onNewIntent(Intent intent) { super.onNewIntent(intent); page = 0; }
-    protected void onResume() { super.onResume(); show(page); }
-    protected void onPause() { zen.stop(); super.onPause(); }
-    public void onBackPressed() { if (page == 0) settings(); else show(0); }
+    protected void onResume() { super.onResume(); sleeping = waking = false; show(page); armIdle(); }
+    protected void onPause() { root.removeCallbacks(idle); root.removeCallbacks(hide); zen.stop(); brightness(-1); super.onPause(); }
+    public void onBackPressed() {
+        if (sleeping) {
+            sleeping = false;
+            show(previous);
+        } else if (page == 0) settings();
+        else show(0);
+        armIdle();
+    }
 }
