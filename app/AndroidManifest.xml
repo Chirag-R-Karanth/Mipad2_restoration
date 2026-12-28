@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="org.satyavan.launcher" android:versionCode="2" android:versionName="satyavan">
+    package="org.satyavan.launcher" android:versionCode="3" android:versionName="satyavan">
     <uses-sdk android:minSdkVersion="22" android:targetSdkVersion="22"/>
     <application android:label="Satyavan" android:allowBackup="false"
         android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen">
