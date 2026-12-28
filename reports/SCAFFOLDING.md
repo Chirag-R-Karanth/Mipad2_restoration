@@ -14,3 +14,11 @@ Environment: Python 3.12.16, Linux preparation workspace, no ADB executable or U
 Next: owner opens repository in local Codex and runs Phase 0.
 
 - `node --check` on inline preview JavaScript — PASS (syntax only; visual and touch behaviour not tested on tablet).
+
+
+## Design refinement — monochrome industrial style
+Owner requested Nothing OS-inspired polish with no red or chromatic accents. The original five pages, static 12-hour Zen, chime specification, native third-party integration, and 2×2 Home tiles remain unchanged. Refined local HTML prototype with original bitmap numerals, optional solid digits, strict grayscale, responsive typography, minute-boundary scheduling, and a coherent spacing/contrast system. Font options in specification are open-license candidates only; no proprietary/bundled font was added. Implementation and hardware changes: none.
+- HTML parse, ten 5×7 glyph definitions, five page sections, neutral hex palette, minute scheduling and clock-style control assertions: PASS (static checks).
+- Inline JavaScript `node --check`: PASS (syntax only).
+- Local Chromium preview runtime/visual test: BLOCKED (browser executable missing in preparation workspace). Actual tablet native visuals and interaction tests: NOT RUN.
+- Scope: scaffolding design/docs/preview/report only; no integration branch change or merge.
