@@ -68,26 +68,27 @@ public final class Shell extends Activity {
         }
     }
 
-    protected void onActivityResult(int request, int result, Intent data) {
-        super.onActivityResult(request, result, data);
-        if (request == 10 && result == RESULT_OK && data != null && data.getData() != null) {
-            open(new Intent(Intent.ACTION_VIEW).setDataAndType(data.getData(), "audio/*")
-                    .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION));
-        }
-    }
-
     void settings() {
+        String[] actions = {
+            Settings.ACTION_BLUETOOTH_SETTINGS, Settings.ACTION_WIFI_SETTINGS,
+            Settings.ACTION_DISPLAY_SETTINGS, Settings.ACTION_SOUND_SETTINGS,
+            Settings.ACTION_HOME_SETTINGS, Settings.ACTION_SETTINGS
+        };
+        String night = prefs.getBoolean("night", false) ? "Use day colours" : "Use night colours";
         new AlertDialog.Builder(this).setTitle("Satyavan")
-            .setItems(new String[]{"Toggle night colours", "Display and sleep", "Android settings", "Choose Home", "Close"},
-                (dialog, i) -> {
-                    if (i == 0) {
-                        prefs.edit().putBoolean("night", !prefs.getBoolean("night", false)).apply();
-                        show(0);
-                    } else if (i == 1) open(new Intent(Settings.ACTION_DISPLAY_SETTINGS));
-                    else if (i == 2) open(new Intent(Settings.ACTION_SETTINGS));
-                    else if (i == 3) open(new Intent(Settings.ACTION_HOME_SETTINGS));
-                    else finish();
-                }).show();
+            .setItems(new String[]{"Bluetooth", "Wi-Fi", "Display and sleep", "Sound",
+                    "Choose Home", "Android settings", night, "Exit Satyavan"}, (dialog, i) -> {
+                if (i < actions.length) {
+                    Intent intent = new Intent(actions[i]);
+                    if (intent.resolveActivity(getPackageManager()) == null) {
+                        intent = new Intent(Settings.ACTION_SETTINGS);
+                    }
+                    open(intent);
+                } else if (i == actions.length) {
+                    prefs.edit().putBoolean("night", !prefs.getBoolean("night", false)).apply();
+                    show(0);
+                } else finish();
+            }).show();
     }
 
     void show(int index) {
