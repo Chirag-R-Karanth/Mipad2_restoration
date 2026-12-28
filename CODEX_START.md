@@ -1,0 +1,7 @@
+# Copy into local Codex
+
+I have connected my Xiaomi Mi Pad 2 via USB to this Windows PC and enabled USB debugging. This is Satyavan, https://github.com/Chirag-R-Karanth/Mipad2_restoration. Read AGENTS.md, MASTER.md, docs/*.md and phases/ROADMAP.md. Treat preview/index.html as the visual baseline.
+
+Work in Phase 0 ONLY initially. Inspect git status/branches and current ADB availability. If ADB missing, guide me to official Platform-Tools or ask for permission to install the official tool; use audited local path. Run installer/audit.py, and the host unit tests. Check authorization and actual product, model, API level, ABI list/translation evidence, RAM, display, battery, storage, installed camera/home/music app presence and Google Play services presence (not functionality). Do not read private data or publish the raw local audit. Research exact latte firmware and recovery viability using authoritative sources; determine whether stock Android is sufficient for the MVP and Google Home is blocked. Do not wipe, unlock, root, reboot, flash, debloat, install APKs, change settings/default launcher, or sign into accounts.
+
+Write a detailed sanitized Phase 0 report in reports/ following docs/TESTING.md, including verified vs inferred facts, sources, actual commands/output, test failures, compatibility gates, and the safest next action. Provide the owner with the summary and request separate approval for Phase 1 and any device mutation. Follow the component-only branch policy. Integration is satyavan, not main; never overwrite any existing work.
