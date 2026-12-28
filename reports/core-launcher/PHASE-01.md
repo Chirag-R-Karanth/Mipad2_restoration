@@ -11,3 +11,10 @@ passed for the combined prototype (DEX 035, launcher, zero permissions).
 Local SHA-256 636149345060957ecc53c17ca3b4d6659438e67a9145d6c5cfb1ba36a203b773.
 Runtime not measured. Device and emulator U01/R01 NOT RUN. No ADB target,
 no device writes or rollback. Requires all five page modules. Long press Zen or use Back for settings.
+
+## Connectivity revision
+Back on Zen opens connectivity, sound, display and recovery settings. No radio permissions or URI grants.
+Rebuilt and verified using the commands above. SHA-256
+459fb86015ea5309dc2939994086441b835e221e7c67c31c027a122985475970.
+Physical tests still blocked. Windows lists the previous Mi Pad 2 ADB
+interface as disconnected. No device changes.
