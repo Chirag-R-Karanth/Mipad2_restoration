@@ -10,8 +10,8 @@ import org.json.JSONArray;
 final class Today {
     static void render(Shell s, LinearLayout body) {
         Calendar day = Calendar.getInstance();
-        s.heading(body, new SimpleDateFormat("EEEE, d MMMM", Locale.US).format(day.getTime()),
-                "WEATHER UNAVAILABLE");
+        s.renderWeather(s.heading(body, new SimpleDateFormat("EEEE, d MMMM", Locale.US).format(day.getTime()),
+                "WEATHER UNAVAILABLE"));
         LinearLayout row = new LinearLayout(s);
         s.share(body, row);
         LinearLayout month = s.column();
@@ -73,7 +73,7 @@ final class Today {
     static void tasks(Shell s, LinearLayout agenda, Calendar day) {
         agenda.removeAllViews();
         agenda.setPadding(s.dp(28), 0, 0, 0);
-        agenda.addView(s.caption("LOCAL TASKS"));
+
         String key = new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(day.getTime());
         agenda.addView(s.label(new SimpleDateFormat("EEEE, d MMMM", Locale.US).format(day.getTime()), 21));
         JSONArray items;
@@ -98,6 +98,8 @@ final class Today {
         LinearLayout list = s.column();
         scroll.addView(list);
         s.share(agenda, scroll);
+        s.renderAgenda(list, (Calendar) day.clone());
+        list.addView(s.caption("LOCAL TASKS"));
         if (items.length() == 0) list.addView(s.label("No local tasks", 16));
         for (int i = 0; i < items.length(); i++) {
             String done = key + "/" + i;
