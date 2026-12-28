@@ -1,4 +1,7 @@
 # Check APK structure and baseline permissions
+
+**Primary device since 28 December 2026** | [Lenovo Tab M9 pivot and build 4 acceptance report](LENOVO-PIVOT.md). Earlier Mi Pad entries are historical.
+
 Codex • 28 December 2026 IST • integration/testing from main dd12629
 Source paths: tests/check_apk.py. See the PR head for the exact revision.
 Snapshot depends on the other launcher components listed in app/BUILD.md.
