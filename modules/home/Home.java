@@ -16,7 +16,7 @@ final class Home {
                 LinearLayout tile = s.column();
                 s.panel(tile, 0xff181818);
                 tile.setGravity(Gravity.START);
-                int pad = s.dp(20);
+                int pad = s.dp(s.getResources().getConfiguration().screenHeightDp < 700 ? 12 : 20);
                 tile.setPadding(pad, pad, pad, pad);
                 tile.addView(s.caption(types[j]));
                 TextView name = s.label(names[j], 32);
@@ -31,6 +31,7 @@ final class Home {
         }
         Intent home = s.getPackageManager().getLaunchIntentForPackage("com.google.android.apps.chromecast.app");
         if (home != null) body.addView(s.action("Open Google Home", v -> s.open(home)));
-        else body.addView(s.caption("Google Home integration requires Android 10 or later"));
+        else body.addView(s.caption(android.os.Build.VERSION.SDK_INT < 29
+                ? "Google Home integration requires Android 10 or later" : "Google Home app unavailable"));
     }
 }
