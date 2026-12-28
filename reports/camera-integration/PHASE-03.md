@@ -22,3 +22,12 @@ python -m unittest discover -s tests passed nine host checks in 0.007 s.
 USB inventory confirmed latte API 22. Build 1 opened in 755 ms on the
 tablet. Build 2 C01?02 device validation and rollback NOT RUN at build time.
 No firmware or global settings changes. See PR head for source revision.
+
+## Build 3 - 28 December 2026 IST
+Codex, Windows, same JDK and API 22 tools as build 2. app/build.ps1 and
+tests/check_apk.py passed. SHA-256 eccf28638e9656951aa6f61e77301df4de14a34fee9e564e567e623c7700b008.
+The previous exact label check could miss CP PLUS gCMOB. Resolve the
+[Play package](https://play.google.com/store/apps/details?id=com.mm.android.direct.g_CMOB_XU).
+C01 partial inventory only. No matching package on attached TB310XU.
+Mi Pad absent from ADB. Build 3 install, launch, CCTV and rollback NOT RUN.
+No device changes. See PR head for source revision.
