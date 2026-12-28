@@ -38,3 +38,24 @@ The previous exact label check could miss CP PLUS gCMOB. Resolve the
 C01 partial inventory only. No matching package on attached TB310XU.
 Mi Pad absent from ADB. Build 3 install, launch, CCTV and rollback NOT RUN.
 No device changes. See PR head for source revision.
+
+## Lenovo build 4 - 28 December 2026 IST
+Codex | integration/core-launcher | PR #2 | aggregate base c58fede
+Target Lenovo Tab M9 by default and keep the Mi Pad build optional. U01: Android 13, both swipe directions and all five pages observed. No global settings or default launcher changes.
+
+Windows, JDK 17.0.21.1+2, Platform Tools 37.0.3, Build Tools 34,
+Android 33 ext5. Resolved ambiguous MediaController import. app/build.ps1
+and -Legacy passed. tests/check_lenovo.py and tests/check_apk.py passed
+on respective APKs. Nine host checks passed in 0.013 s. Lenovo SHA-256
+6006808266a2119dab264e2c0414897da3d6fd9405dfb4c9478bce90a69f50aa.
+
+Owner authorized a fresh removable install and UI checks on Lenovo TB310XU,
+Android 13 arm64, 1340x800 landscape. adb install --no-streaming passed.
+am start -W returned Status ok, cold start 1015 ms. Focused screen inspection
+after adb shell input swipe verified all pages. dumpsys power showed
+20% Zen, 65% Cameras/Home, system policy elsewhere. Display stayed awake
+and dimmed to 8% after inactivity. One tap restored Home at 65%.
+Observed PSS 35151 KiB and battery 32.5 C after test. No private screens
+or identifiers committed. No account access, permission grants or OS changes.
+No emulator, long soak, chime listening, live service checks or uninstall.
+Rollback via Android Settings after saving tasks. No Mi Pad install.

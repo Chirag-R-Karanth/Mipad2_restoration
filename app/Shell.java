@@ -10,7 +10,7 @@ import android.provider.Settings;
 import android.view.*;
 import android.widget.*;
 
-public final class Shell extends Activity {
+public class Shell extends Activity {
     final String[] names = {"Zen", "Today", "Cameras", "Home", "Music"};
     final Zen zen = new Zen();
     LinearLayout root, dots;
@@ -105,7 +105,7 @@ public final class Shell extends Activity {
         return v;
     }
 
-    void heading(LinearLayout body, String title, String status) {
+    TextView heading(LinearLayout body, String title, String status) {
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
         TextView h = label(title, 36);
@@ -113,8 +113,10 @@ public final class Shell extends Activity {
         h.setTypeface(Typeface.DEFAULT_BOLD);
         h.setLetterSpacing(-.035f);
         row.addView(h, new LinearLayout.LayoutParams(0, -2, 1));
-        row.addView(caption(status));
-        body.addView(row, -1, dp(92));
+        TextView detail = caption(status);
+        row.addView(detail);
+        body.addView(row, -1, dp(getResources().getConfiguration().screenHeightDp < 700 ? 68 : 92));
+        return detail;
     }
 
     public void onCreate(Bundle saved) {
@@ -196,6 +198,10 @@ public final class Shell extends Activity {
             }).show();
     }
 
+    void renderMusic(LinearLayout body) { Music.render(this, body); }
+    void renderWeather(TextView status) {}
+    void renderAgenda(LinearLayout list, java.util.Calendar day) {}
+
     void show(int index) {
         zen.stop();
         root.removeAllViews();
@@ -211,7 +217,7 @@ public final class Shell extends Activity {
             case 1: Today.render(this, body); break;
             case 2: Camera.render(this, body); break;
             case 3: Home.render(this, body); break;
-            case 4: Music.render(this, body); break;
+            case 4: renderMusic(body); break;
         }
         dots = new LinearLayout(this);
         dots.setGravity(Gravity.CENTER);
