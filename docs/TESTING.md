@@ -11,7 +11,7 @@ Use `python -m unittest discover -s tests -v` for host audit. Android tests: pin
 | A05 | Battery/ABI/Google services unknown | Mark unknown; no firmware suitability inferred |
 | Z01 | 00:00, 12:00, 23:59 | 12:00 AM, 12:00 PM, 11:59 PM and correct date |
 | Z02 | :01, :59, :00; suspend/resume/time change | One correct chime per boundary while active, no duplicate/catch-up, zero volume silent |
-| Z03 | No network, idle, dimming | Clock works, no minute animation/seconds; user escape |
+| Z03 | No network, idle, dimming | Full-screen matrix HH:mm + AM/PM only; no date/solid variant/theme toggle/animation/seconds; indicators fade and user can escape |
 | U01 | Swipe pages both directions | Exact order, sliders not mistaken for swipe, clear dots |
 | T01 | Month transitions/leap dates/task restart | Proper calendar alignment, local persistence, offline data marked |
 | T02 | OAuth denied/expired, weather timeout | Local working, clear errors, no credentials logged |
@@ -19,11 +19,12 @@ Use `python -m unittest discover -s tests -v` for host audit. Android tests: pin
 | C02 | Actual footage and return | Owner validates image/latency, handles network drop; no recording |
 | H01 | unsupported SDK/device | Unavailable/disabled, no simulated states in release |
 | H02 | Device discovery and commands | Only supported capabilities, confirmed service state, pending/error/retry; owner validates devices |
-| H03 | washer + All off | Status only, no washer command; confirm and show per-device errors |
+| H03 | Samsung washer + All off | Four tiles exactly (Philips light, Atomberg fan, Samsung washer, LG TV); Samsung status-only; no washer command, no duplicate TV/washer; confirm and show per-device errors |
 | M01 | Media session absent/permission denied | Open-player fallback, no false metadata |
 | M02 | Real player/volume/skip | Works only where session supports, volume physical |
 | R01 | App crash/restart/reboot (approved) | Recovers when default HOME selected, stock launcher/settings escape |
 | R02 | Sustained session | Measure before/after PSS, CPU, battery temp and responsiveness for 60 min; target <150 MB launcher PSS idle as a goal, not measured fact; zero active camera decoder off-page |
+| R04 | Page brightness | Dark theme always; user-adjustable dim Zen and brighter Camera/Home where supported; no artificial camera darkening, no global brightness changes, restored on exit; safe temperature |
 | R03 | Rollback | Export local app data if needed; restore original launcher/approved settings; verify original app intact |
 
 ## Report format (mandatory per phase)

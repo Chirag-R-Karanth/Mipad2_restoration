@@ -22,3 +22,13 @@ Owner requested Nothing OS-inspired polish with no red or chromatic accents. The
 - Inline JavaScript `node --check`: PASS (syntax only).
 - Local Chromium preview runtime/visual test: BLOCKED (browser executable missing in preparation workspace). Actual tablet native visuals and interaction tests: NOT RUN.
 - Scope: scaffolding design/docs/preview/report only; no integration branch change or merge.
+
+
+## Owner correction — full-screen matrix Zen and appliance mapping
+Supersedes earlier optional solid-clock, alternate-theme and washer/TV layout decisions. Zen is only full-screen dot-matrix HH:mm and AM/PM, no date or visible toggles; Today owns calendar/date; Zen page indicators fade after inactivity. Permanent dark theme; use owner-configured dimmer Zen and brighter Cameras/Home window brightness where supported, no global brightness changes, no artificial camera darkening and no attempts to change native third-party app windows. Home is exactly Philips light, Atomberg fan, Samsung washer (status-only), LG TV. Washer has no command control and All off excludes it.
+
+Verification (preparation workspace; no connected tablet):
+- Python HTML parsing and static assertions for 5 pages, 10 matrix glyphs, no date/style/theme in Zen, neutral grayscale, appliance mapping, minute scheduling, idle nav — PASS.
+- Node inline preview JavaScript syntax check (`node --check`) — PASS.
+- Node VM mocked DOM: four tiles, Samsung washer title/status, no washer button, All off changes controllable simulated states only and leaves washer null — PASS. Not a real provider test.
+- Browser visual/touch, real screen brightness changes, external gCMOB, native Android/physical tablet tests — NOT RUN; earlier Chromium runtime missing. No install or device mutation. All changes are limited to scaffolding.
