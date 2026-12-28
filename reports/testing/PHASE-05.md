@@ -22,3 +22,30 @@ python -m unittest discover -s tests passed nine host checks in 0.007 s.
 USB inventory confirmed latte API 22. Build 1 opened in 755 ms on the
 tablet. Build 2 R01?03 device validation and rollback NOT RUN at build time.
 No firmware or global settings changes. See PR head for source revision.
+
+## Build 2 tablet check - 28 December 2026 IST
+Codex | integration/satyavan-build 0a1045f | Windows, ADB 37.0.3
+Mi Pad 2, latte, Android 5.1 API 22, x86_64 ABI advertised, MIUI V9.6.2.0.
+Owner confirmed an in-place update and UI checks. installer/audit.py passed
+before install (100%, 30.5 C). Hash matched the build above. apksigner verify
+and tests/check_apk.py passed. adb -d install -r satyavan.apk returned Success.
+dumpsys package confirmed versionCode 2. am start -W -n org.satyavan.launcher/.Shell
+reported Status ok and WaitTime 499 ms. No firmware, accounts, system settings
+or default Home changes. No emulator. No private screen captures in Git.
+
+U01 partial PASS. adb -d shell input swipe and focused screencap inspection
+confirmed Music -> Zen -> Today -> Cameras -> Home. Matrix clock, single
+month and four Home tiles rendered. H01 and C01 unavailable states visible.
+No Google Home commands, streaming, camera viewing or account tests.
+Weather unavailable. Music reported missing YouTube Music. Chimes, reverse
+swipe, reboot, hour-long R02 soak and rollback NOT RUN. Keep stock launcher
+available. Before uninstall, preserve tasks manually as uninstall deletes them.
+
+Z03/R04 PASS for observed idle and restore cycle. Two initial checks stopped
+on lost focus. Retry began on Today after the last interaction, so the exact
+120 s default interval was not independently timed. About 102 s into monitoring
+the dim matrix clock appeared without page dots. dumpsys power reported
+Awake, display ON and brightness override 20/255. One adb shell input tap
+restored Today and override -1 (system). Zen 51/255 and Cameras/Home 165/255
+were observed during navigation. A small right-edge system handle remained.
+Final dumpsys meminfo PSS 15973 KiB, battery 100%, 31.3 C. These are snapshots.
