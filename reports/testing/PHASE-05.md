@@ -49,3 +49,24 @@ Awake, display ON and brightness override 20/255. One adb shell input tap
 restored Today and override -1 (system). Zen 51/255 and Cameras/Home 165/255
 were observed during navigation. A small right-edge system handle remained.
 Final dumpsys meminfo PSS 15973 KiB, battery 100%, 31.3 C. These are snapshots.
+
+## Lenovo build 4 - 28 December 2026 IST
+Codex | integration/testing | PR #8 | aggregate base c58fede
+Validate Lenovo and legacy APKs and record tablet checks. R01-R04: physical launcher checks below. No reboot, rollback or one-hour soak. Use stock launcher and uninstall after preserving tasks.
+
+Windows, JDK 17.0.21.1+2, Platform Tools 37.0.3, Build Tools 34,
+Android 33 ext5. Resolved ambiguous MediaController import. app/build.ps1
+and -Legacy passed. tests/check_lenovo.py and tests/check_apk.py passed
+on respective APKs. Nine host checks passed in 0.013 s. Lenovo SHA-256
+6006808266a2119dab264e2c0414897da3d6fd9405dfb4c9478bce90a69f50aa.
+
+Owner authorized a fresh removable install and UI checks on Lenovo TB310XU,
+Android 13 arm64, 1340x800 landscape. adb install --no-streaming passed.
+am start -W returned Status ok, cold start 1015 ms. Focused screen inspection
+after adb shell input swipe verified all pages. dumpsys power showed
+20% Zen, 65% Cameras/Home, system policy elsewhere. Display stayed awake
+and dimmed to 8% after inactivity. One tap restored Home at 65%.
+Observed PSS 35151 KiB and battery 32.5 C after test. No private screens
+or identifiers committed. No account access, permission grants or OS changes.
+No emulator, long soak, chime listening, live service checks or uninstall.
+Rollback via Android Settings after saving tasks. No Mi Pad install.
