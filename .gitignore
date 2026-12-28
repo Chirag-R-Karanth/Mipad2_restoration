@@ -1,0 +1,16 @@
+local-reports/
+private-backup/
+*.apk
+*.aab
+*.jks
+*.keystore
+*.tgz
+*.img
+*.zip
+.env
+local.properties
+.gradle/
+**/build/
+__pycache__/
+*.pyc
+.idea/
